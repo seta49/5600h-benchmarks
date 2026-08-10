@@ -1,6 +1,6 @@
-# Laptop Benchmarks
+# VivoBook M1403QA Benchmarks
 
-Data benchmark performa laptop pribadi. Tujuan repo ini: dokumentasi hasil
+Data benchmark performa laptop pribadi (ASUS VivoBook M1403QA). Tujuan repo ini: dokumentasi hasil
 benchmark yang reproducible, lengkap dengan data mentah (log, screenshot) dan
 script yang dipakai.
 
