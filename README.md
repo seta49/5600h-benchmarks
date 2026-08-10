@@ -25,22 +25,6 @@ script yang dipakai.
 | Geekbench 7 | **1804 pts** single / **7641 pts** multi | ✅ Valid | `benchmarks/geekbench7.md` |
 | CPU-Z 2.20.2 | **548 pts** single / **4265 pts** multi | ✅ Valid | `benchmarks/cpu-z.md` |
 
-## Cara Menjalankan
-
-### LINPACK numpy (butuh Python + numpy)
-
-```bash
-py scripts/linpack_bench.py
-```
-
-Menjalankan LU decomposition (solve `Ax = b`) untuk ukuran matriks
-1000–8000, menghitung GFLOPS = 2/3 × N³ / waktu.
-
-### LinpackXtreme
-
-Download LinpackXtreme, pilih profil (Quick 2GB / Standard 3GB / Extended
-8GB), tentukan jumlah run (1–5). Hasil diverifikasi lewat residual check.
-
 ## Struktur
 
 - `benchmarks/` — ringkasan hasil tiap benchmark
