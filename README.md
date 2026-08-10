@@ -20,6 +20,7 @@ script yang dipakai.
 |---|---|---|---|
 | LINPACK (LinpackXtreme, profil 8GB, 5×) | **164.8 GFLOPS** avg / **171.8 GFLOPS** max | ✅ Passed | N=32000, residual check 5/5 lolos. `benchmarks/linpackxtreme-8gb-5x.md` |
 | LINPACK (numpy/LAPACK, N=8000) | **124.3 GFLOPS** | ✅ Passed | `results/numpy-linpack.csv` |
+| Cinebench R23 | **8880 pts** multi / **1327 pts** single | ✅ | `benchmarks/cinebench-r23.md` |
 
 ## Cara Menjalankan
 
