@@ -1,4 +1,4 @@
-# VivoBook M1403QA Benchmarks
+# Ryzen 5 5600H Benchmarks
 
 Data benchmark performa laptop pribadi (ASUS VivoBook M1403QA). Tujuan repo ini: dokumentasi hasil
 benchmark yang reproducible, lengkap dengan data mentah (log, screenshot) dan
