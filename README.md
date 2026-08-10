@@ -1,0 +1,52 @@
+# Laptop Benchmarks
+
+Data benchmark performa laptop pribadi. Tujuan repo ini: dokumentasi hasil
+benchmark yang reproducible, lengkap dengan data mentah (log, screenshot) dan
+script yang dipakai.
+
+## Spesifikasi Laptop
+
+| Komponen | Detail |
+|---|---|
+| CPU | AMD Ryzen 5 5600H (6C/12T, Zen 3, AVX2, boost ~4.2 GHz) |
+| RAM | 16 GB (shared dengan iGPU) |
+| GPU | AMD Radeon Vega 7 (iGPU, no dGPU) |
+| OS | Windows 11 (build 26200) |
+| Storage | SSD (NVMe) |
+
+## Daftar Benchmark
+
+| Benchmark | Skor | Status | Detail |
+|---|---|---|---|
+| LINPACK (LinpackXtreme, profil 8GB, 5×) | **164.8 GFLOPS** avg / **171.8 GFLOPS** max | ✅ Passed | N=32000, residual check 5/5 lolos. `benchmarks/linpackxtreme-8gb-5x.md` |
+| LINPACK (numpy/LAPACK, N=8000) | **124.3 GFLOPS** | ✅ Passed | `results/numpy-linpack.csv` |
+
+## Cara Menjalankan
+
+### LINPACK numpy (butuh Python + numpy)
+
+```bash
+py scripts/linpack_bench.py
+```
+
+Menjalankan LU decomposition (solve `Ax = b`) untuk ukuran matriks
+1000–8000, menghitung GFLOPS = 2/3 × N³ / waktu.
+
+### LinpackXtreme
+
+Download LinpackXtreme, pilih profil (Quick 2GB / Standard 3GB / Extended
+8GB), tentukan jumlah run (1–5). Hasil diverifikasi lewat residual check.
+
+## Struktur
+
+- `benchmarks/` — ringkasan hasil tiap benchmark
+- `data/` — log mentah (contoh: log HWiNFO selama run)
+- `results/` — hasil terstruktur (CSV)
+- `screenshots/` — bukti visual hasil benchmark
+- `scripts/` — script benchmark yang bisa dijalankan ulang
+
+## Catatan
+
+- Semua benchmark dijalankan dalam kondisi idle (tidak ada aplikasi berat lain).
+- Skor LINPACK = performa floating-point murni; efisiensi ~40% dari peak
+  teoritis CPU (~420 GFLOPS) adalah normal untuk LINPACK single-socket.
