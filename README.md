@@ -10,10 +10,10 @@ script yang dipakai.
 |---|---|
 | Model | ASUS VivoBook M1403QA (thin & light, limited TDP) |
 | CPU | AMD Ryzen 5 5600H (6C/12T, Zen 3, AVX2, boost ~4.2 GHz) |
-| RAM | 16 GB (shared dengan iGPU) |
+| RAM | 16 GB (2×8 TEAMGROUP DDR4-3200, dual channel, shared iGPU) |
 | GPU | AMD Radeon Vega 7 (iGPU, no dGPU) |
-| OS | Windows 11 (build 26200) |
-| Storage | SSD (NVMe) |
+| OS | Windows 11 Home Single Language (build 26200) |
+| Storage | Intel SSDPEKNU512GZ 512 GB NVMe |
 
 ## Daftar Benchmark
 
@@ -23,6 +23,7 @@ script yang dipakai.
 | LINPACK (numpy/LAPACK, N=8000) | **124.3 GFLOPS** | ✅ Passed | `results/numpy-linpack.csv` |
 | Cinebench R23 | **8880 pts** multi / **1327 pts** single | ✅ | `benchmarks/cinebench-r23.md` |
 | Geekbench 7 | **1804 pts** single / **7641 pts** multi | ✅ Valid | `benchmarks/geekbench7.md` |
+| CPU-Z 2.20.2 | **548 pts** single / **4265 pts** multi | ✅ Valid | `benchmarks/cpu-z.md` |
 
 ## Cara Menjalankan
 
