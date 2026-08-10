@@ -8,6 +8,7 @@ script yang dipakai.
 
 | Komponen | Detail |
 |---|---|
+| Model | ASUS VivoBook M1403QA (thin & light, limited TDP) |
 | CPU | AMD Ryzen 5 5600H (6C/12T, Zen 3, AVX2, boost ~4.2 GHz) |
 | RAM | 16 GB (shared dengan iGPU) |
 | GPU | AMD Radeon Vega 7 (iGPU, no dGPU) |
@@ -21,6 +22,7 @@ script yang dipakai.
 | LINPACK (LinpackXtreme, profil 8GB, 5×) | **164.8 GFLOPS** avg / **171.8 GFLOPS** max | ✅ Passed | N=32000, residual check 5/5 lolos. `benchmarks/linpackxtreme-8gb-5x.md` |
 | LINPACK (numpy/LAPACK, N=8000) | **124.3 GFLOPS** | ✅ Passed | `results/numpy-linpack.csv` |
 | Cinebench R23 | **8880 pts** multi / **1327 pts** single | ✅ | `benchmarks/cinebench-r23.md` |
+| Geekbench 7 | **1804 pts** single / **7641 pts** multi | ✅ Valid | `benchmarks/geekbench7.md` |
 
 ## Cara Menjalankan
 
