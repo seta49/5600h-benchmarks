@@ -1,18 +1,18 @@
 # Cinebench R23 — Ryzen 5 5600H
 
 - **Tool:** Cinebench R23 (Maxon)
-- **Tanggal:** 11 Agustus 2026
-- **Mode:** Default (10 menit multi core, single core)
+- **Tanggal:** 11 Agustus 2026 (baseline) & 19 Agustus 2026 (profil MyASUS)
+- **Mode:** 10 menit multi core, single core
 - **CPU:** AMD Ryzen 5 5600H (6C/12T, Zen 3)
 
-## Hasil
+## Hasil Baseline (11 Agustus)
 
 | Metrik | Skor |
 |---|---|
 | Multi Core | **8880 pts** |
 | Single Core | **1327 pts** |
 
-## Interpretasi
+## Interpretasi Baseline
 
 - **Multi 8880 pts:** berada di kisaran normal untuk 5600H di laptop consumer
   (bukan gaming high-TDP). Referensi umum 5600H dengan TDP penuh (~45W+)
@@ -45,6 +45,64 @@ Interpretasi:
 - SMT OFF biasanya cuma berguna buat: stress test murni per-core (mencari core
   tidak stabil), atau kasus tertentu yang sensitif scheduling.
 
+---
+
+# Perbandingan Profil MyASUS / Armoury Crate (19 Agustus 2026)
+
+Eksperimen power-profile laptop thin & light: setting sama di semua run
+(**Windows power plan = Best Performance**, **Processor performance boost
+mode = Aggressive**, AC), cuma profil MyASUS/Armoury Crate yang beda. Log
+HWiNFO direkam tiap run → metrik di bawah dihitung dari window steady-state
+(script: `../scripts/cinebench-r23-profil-analyze.py`, data mentah:
+`../data/r23-*.csv`).
+
+## Hasil
+
+| Profil MyASUS | Multi (pts) | Single (pts) | MP Ratio | Clock all-core | Package Power | Temp max | vCore | Throttle |
+|---|---|---|---|---|---|---|---|---|
+| Whisper | **6611** | 1324 | 4.99× | 2759 MHz | **25.0 W** (pinned) | 72°C | 0.919 V | 0% |
+| Balance | **8559** | 1331 | 6.43× | 3469 MHz | **42.0 W** (pinned) | 88°C | 1.094 V | 0% |
+| Best Performance | **9156** | 1327 | 6.90× | 3703 MHz | 51.5 W (max 54) | 91°C | 1.170 V | 0% |
+| Performance + kipas angin ruangan | **9191** | — | — | 3764 MHz | 53.7 W (max 54) | 90°C | 1.193 V | 0% |
+
+## Interpretasi
+
+- **Profil MyASUS = cuma mengubah power budget.** Terlihat dari package
+  power yang ke-*pin* rapi: Whisper 25.0 W (min=max), Balance 42.0 W
+  (min=max), Best Performance lebih longgar (~54 W max). Skor multi naik
+  sebanding budget: 6611 → 8559 → 9156. Whisper ≈ Silent mode (25 W cap,
+  2.76 GHz) yang pernah dicatat sebelumnya.
+- **Tidak ada throttling sama sekali** (power 0%, thermal 0%) di semua run —
+  pembatasan murni dari power envelope EC MyASUS, bukan karena panas.
+- **Single core hampir tidak terpengaruh profil** (1324–1331 pts, ±0.3%):
+  single thread hanya butuh ~20 W, jadi cap 25 W Whisper pun tidak
+  menghalangi — semua profil tetap nembus boost maksimum **4242 MHz**.
+  Single-core benchmark tidak terbatas power, beda dengan multi-core.
+- **Skor/GHz konsisten** (2396–2472 pts/GHz di semua profil) → perbedaan
+  skor murni dari frekuensi, bukan dari efisiensi CPU. CPU tidak lemah;
+  power budget yang dibatasi.
+- **Kipas eksternal (eksperimen):** laptop diletakkan di atas kipas angin
+  ruangan → 60 MHz lebih tinggi dari Best Performance biasa (3764 vs
+  3703 MHz) tapi suhu 4°C lebih rendah (85.6 vs 89.7°C). Airflow tambahan
+  memberi headroom thermal yang dipakai boost. Berhasil **9191 pts** —
+  skor multi core tertinggi yang pernah tercatat di laptop ini.
+- **Perf/W (multi):** Whisper 264 pts/W (paling efisien), Balance
+  204 pts/W, Best Performance 178 pts/W. Semakin kencang semakin boros
+  per poin; trade-off normal laptop thin & light.
+
+## Rekomendasi
+
+- Kerja ringan / baterai / senyap: **Whisper** (25 W, 72°C, paling hemat).
+- Daily driver: **Balance** — 8559 pts hanya -6.5% dari best, tapi 42 W
+  stabil, 88°C, tetap senyap.
+- Performa mentah: **Best Performance** (atau Performance + airflow ekstra
+  untuk rekor).
+
 ## File Terkait
 
-- Screenshot: `../screenshots/cinebench-r23-result.webp`
+- Screenshot: `../screenshots/cinebench-r23-bestperf-result.png`,
+  `../screenshots/cinebench-r23-balance-result.png`,
+  `../screenshots/cinebench-r23-whisper-result.png`,
+  `../screenshots/cinebench-r23-perf-kipas-result.png`
+- Log HWiNFO: `../data/r23-<profil>-<single|multi>.csv`
+- Script analisis: `../scripts/cinebench-r23-profil-analyze.py`
