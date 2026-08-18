@@ -15,26 +15,94 @@ script yang dipakai.
 | OS | Windows 11 Home Single Language (build 26200) |
 | Storage | Intel SSDPEKNU512GZ 512 GB NVMe |
 
-## Daftar Benchmark
+## Ringkasan Semua Benchmark
 
-| Benchmark | Skor | Status | Detail |
+| Benchmark | Hasil | Status | Detail |
 |---|---|---|---|
-| LINPACK (LinpackXtreme, profil 8GB, 5×) | **164.8 GFLOPS** avg / **171.8 GFLOPS** max | ✅ Passed | N=32000, residual check 5/5 lolos. `benchmarks/linpackxtreme-8gb-5x.md` |
-| LINPACK (numpy/LAPACK, N=8000) | **124.3 GFLOPS** | ✅ Passed | `results/numpy-linpack.csv` |
-| Cinebench R23 | Lihat tabel profil di bawah | ✅ | `benchmarks/cinebench-r23.md` |
-| Geekbench 7 | **1804 pts** single / **7641 pts** multi | ✅ Valid | `benchmarks/geekbench7.md` |
-| CPU-Z 2.20.2 | **548 pts** single / **4265 pts** multi | ✅ Valid | `benchmarks/cpu-z.md` |
+| Cinebench R23 (rekor) | **9191 pts** multi / 1327 pts single | ✅ | Profil Performance + kipas angin ruangan |
+| Cinebench R23 (Best Perf) | 9156 / 1327 | ✅ | Tabel profil lengkap di bawah |
+| LINPACK (LinpackXtreme, 8GB, 5×) | **164.8 GFLOPS** avg / **171.8 GFLOPS** max | ✅ Passed | N=32000, residual 5/5 |
+| LINPACK (numpy/LAPACK) | **124.3 GFLOPS** | ✅ Passed | N=8000 |
+| Geekbench 7 | **1804 pts** single / **7641 pts** multi | ✅ Valid | boot normal |
+| CPU-Z 2.20.2 | **548 pts** single / **4265 pts** multi | ✅ Valid | valid.x86.fr/fgm9g8 |
 
-### Cinebench R23 — Profil MyASUS (Windows Best Performance + boost aggressive)
+---
 
-| Profil MyASUS | Multi (pts) | Single (pts) | Clock all-core | Package Power | Temp max | Perf/W |
-|---|---|---|---|---|---|---|
-| Whisper | 6611 | 1324 | 2759 MHz | 25.0 W (pinned) | 72°C | 264 pts/W |
-| Balance | 8559 | 1331 | 3469 MHz | 42.0 W (pinned) | 88°C | 204 pts/W |
-| Best Performance | 9156 | 1327 | 3703 MHz | 51.5 W (max 54) | 91°C | 178 pts/W |
-| Performance + kipas angin ruangan | **9191** 🏆 | — | 3764 MHz | 53.7 W (max 54) | 90°C | 171 pts/W |
+## Cinebench R23
 
-Rekor multi core: **9191 pts** (Performance mode + airflow eksternal). Semua run 0% throttle — beda skor murni dari power budget profil (25/42/54 W). Detail & log HWiNFO: `benchmarks/cinebench-r23.md`
+### Profil MyASUS (Windows Best Performance + boost aggressive)
+
+| Profil MyASUS | Multi (pts) | Single (pts) | MP Ratio | Clock all-core | Package Power | Temp max | Perf/W |
+|---|---|---|---|---|---|---|---|
+| Whisper | 6611 | 1324 | 4.99× | 2759 MHz | 25.0 W (pinned) | 72°C | 264 pts/W |
+| Balance | 8559 | 1331 | 6.43× | 3469 MHz | 42.0 W (pinned) | 88°C | 204 pts/W |
+| Best Performance | 9156 | 1327 | 6.90× | 3703 MHz | 51.5 W (max 54) | 91°C | 178 pts/W |
+| Performance + kipas angin ruangan | **9191** 🏆 | — | — | 3764 MHz | 53.7 W (max 54) | 90°C | 171 pts/W |
+
+Semua run 0% throttle — beda skor murni dari power budget profil (25/42/54 W). Detail & log HWiNFO: `benchmarks/cinebench-r23.md`
+
+### Baseline (11 Agustus, mode default): 8880 pts multi / 1327 pts single — SMT OFF: 6612 pts
+
+![Cinebench R23 Best Performance](screenshots/cinebench-r23-bestperf-result.png)
+![Cinebench R23 Balance](screenshots/cinebench-r23-balance-result.png)
+![Cinebench R23 Whisper](screenshots/cinebench-r23-whisper-result.png)
+![Cinebench R23 Performance + kipas](screenshots/cinebench-r23-perf-kipas-result.png)
+![Cinebench R23 baseline](screenshots/cinebench-r23-result.webp)
+
+---
+
+## LINPACK
+
+### LinpackXtreme (Extended 8GB, 5× run, N=32000)
+
+| Metrik | Nilai |
+|---|---|
+| Rata-rata | 164.7671 GFLOPS |
+| Maksimum | 171.7540 GFLOPS |
+| Residual check | PASSED (5/5) |
+
+~165 GFLOPS dari peak teoritis ~420 GFLOPS ≈ 40% efisiensi — normal untuk LINPACK single-socket consumer.
+RAM kepakai ±13.5–13.7 GB dari 16 GB (load 85–87%), no parah swap.
+
+![LinpackXtreme hasil](screenshots/linpackxtreme-8gb-5x-result.webp)
+![LinpackXtreme sedang berjalan](screenshots/linpackxtreme-8gb-5x-running.webp)
+
+### LINPACK numpy/LAPACK
+
+| N | Time (s) | GFLOPS |
+|---|---|---|
+| 1000 | 0.014 | 46.5 |
+| 2000 | 0.053 | 100.8 |
+| 4000 | 0.367 | 116.3 |
+| 8000 | 2.746 | **124.3** |
+
+---
+
+## Geekbench 7
+
+| Metrik | Skor |
+|---|---|
+| Single Core | **1804 pts** |
+| Multi Core | **7641 pts** |
+
+Single 1804 pts sehat (referensi umum 1.700–1.900) — single-core boost normal.
+Multi 7641 pts normal untuk thin & light (referensi 7.500–8.500 tergantung TDP).
+
+![Geekbench 7 hasil](screenshots/geekbench7-result.png)
+
+---
+
+## CPU-Z 2.20.2
+
+| Metrik | Skor |
+|---|---|
+| Single-Thread | **548 pts** |
+| Multi-Thread (12T) | **4265 pts** |
+
+Validasi publik: https://valid.x86.fr/fgm9g8 — dump hardware: CPU 3966 MHz, RAM 2×8
+TEAMGROUP DDR4-3194, BIOS M1403QA.312, SSD Intel SSDPEKNU512GZ.
+
+---
 
 ## Struktur
 
@@ -49,3 +117,5 @@ Rekor multi core: **9191 pts** (Performance mode + airflow eksternal). Semua run
 - Semua benchmark dijalankan dalam kondisi idle (tidak ada aplikasi berat lain).
 - Skor LINPACK = performa floating-point murni; efisiensi ~40% dari peak
   teoritis CPU (~420 GFLOPS) adalah normal untuk LINPACK single-socket.
+- Laptop thin & light (VivoBook M1403QA) = power-limited oleh desain chassis;
+  skor di bawah laptop gaming high-TDP itu NORMAL, bukan cacat hardware.
