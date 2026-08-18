@@ -21,9 +21,20 @@ script yang dipakai.
 |---|---|---|---|
 | LINPACK (LinpackXtreme, profil 8GB, 5×) | **164.8 GFLOPS** avg / **171.8 GFLOPS** max | ✅ Passed | N=32000, residual check 5/5 lolos. `benchmarks/linpackxtreme-8gb-5x.md` |
 | LINPACK (numpy/LAPACK, N=8000) | **124.3 GFLOPS** | ✅ Passed | `results/numpy-linpack.csv` |
-| Cinebench R23 | **9191 pts** multi (rekor, Performance+kipas) / **1327 pts** single | ✅ | Perbandingan profil MyASUS: Whisper 6611, Balance 8559, Best Perf 9156. `benchmarks/cinebench-r23.md` |
+| Cinebench R23 | Lihat tabel profil di bawah | ✅ | `benchmarks/cinebench-r23.md` |
 | Geekbench 7 | **1804 pts** single / **7641 pts** multi | ✅ Valid | `benchmarks/geekbench7.md` |
 | CPU-Z 2.20.2 | **548 pts** single / **4265 pts** multi | ✅ Valid | `benchmarks/cpu-z.md` |
+
+### Cinebench R23 — Profil MyASUS (Windows Best Performance + boost aggressive)
+
+| Profil MyASUS | Multi (pts) | Single (pts) | Clock all-core | Package Power | Temp max | Perf/W |
+|---|---|---|---|---|---|---|
+| Whisper | 6611 | 1324 | 2759 MHz | 25.0 W (pinned) | 72°C | 264 pts/W |
+| Balance | 8559 | 1331 | 3469 MHz | 42.0 W (pinned) | 88°C | 204 pts/W |
+| Best Performance | 9156 | 1327 | 3703 MHz | 51.5 W (max 54) | 91°C | 178 pts/W |
+| Performance + kipas angin ruangan | **9191** 🏆 | — | 3764 MHz | 53.7 W (max 54) | 90°C | 171 pts/W |
+
+Rekor multi core: **9191 pts** (Performance mode + airflow eksternal). Semua run 0% throttle — beda skor murni dari power budget profil (25/42/54 W). Detail & log HWiNFO: `benchmarks/cinebench-r23.md`
 
 ## Struktur
 
