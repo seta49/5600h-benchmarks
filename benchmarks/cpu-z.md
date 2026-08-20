@@ -12,6 +12,8 @@
 | Single-Thread | **548 pts** |
 | Multi-Thread (12T) | **4265 pts** |
 
+![CPU-Z — single vs multi](../screenshots/cpu-z-chart.png)
+
 ## Info Hardware (dari dump validasi)
 
 | Komponen | Detail |

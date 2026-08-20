@@ -14,6 +14,10 @@
 | Maksimum | 171.7540 GFLOPS |
 | Residual check | PASSED (5/5) |
 
+**numpy/LAPACK (sweep N):** N=8000 → **124.3 GFLOPS** (detail: `../results/numpy-linpack.csv`).
+
+![LINPACK — LinpackXtreme & numpy/LAPACK](../screenshots/linpack-chart.png)
+
 ## Interpretasi
 
 - **Stabilitas:** 5 run berturut-turut lolos residual check → CPU, RAM, dan

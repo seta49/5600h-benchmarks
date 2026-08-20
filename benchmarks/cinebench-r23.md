@@ -65,6 +65,8 @@ HWiNFO direkam tiap run → metrik di bawah dihitung dari window steady-state
 | Best Performance | **9156** | 1327 | 6.90× | 3703 MHz | 51.5 W (max 54) | 91°C | 1.170 V | 0% |
 | Performance + kipas angin ruangan | **9191** | — | — | 3764 MHz | 53.7 W (max 54) | 90°C | 1.193 V | 0% |
 
+![Perbandingan profil MyASUS — Cinebench R23 (multi)](../screenshots/cinebench-r23-profile-chart.png)
+
 ## Interpretasi
 
 - **Profil MyASUS = cuma mengubah power budget.** Terlihat dari package

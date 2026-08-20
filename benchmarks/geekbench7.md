@@ -12,6 +12,8 @@
 | Single Core | **1804 pts** |
 | Multi Core | **7641 pts** |
 
+![Geekbench 7 — single vs multi](../screenshots/geekbench7-chart.png)
+
 ## Interpretasi
 
 - **Single 1804 pts:** sehat — single-core boost bekerja normal (referensi umum

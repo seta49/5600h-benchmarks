@@ -42,6 +42,8 @@ script yang dipakai.
 
 Semua run 0% throttle — beda skor murni dari power budget profil (25/42/54 W). Detail & log HWiNFO: `benchmarks/cinebench-r23.md`
 
+![Cinebench R23 perbandingan profil](screenshots/cinebench-r23-profile-chart.png)
+
 ### Baseline (11 Agustus, mode default): 8880 pts multi / 1327 pts single — SMT OFF: 6612 pts
 
 ![Cinebench R23 Best Performance](screenshots/cinebench-r23-bestperf-result.png)
@@ -91,6 +93,8 @@ yang turun 23% di Whisper. Nol throttle di semua mode. Detail & log HWiNFO:
 ~165 GFLOPS dari peak teoritis ~420 GFLOPS ≈ 40% efisiensi — normal untuk LINPACK single-socket consumer.
 RAM kepakai ±13.5–13.7 GB dari 16 GB (load 85–87%), no parah swap.
 
+![LINPACK — LinpackXtreme & numpy/LAPACK](screenshots/linpack-chart.png)
+
 ![LinpackXtreme hasil](screenshots/linpackxtreme-8gb-5x-result.webp)
 ![LinpackXtreme sedang berjalan](screenshots/linpackxtreme-8gb-5x-running.webp)
 
@@ -115,6 +119,7 @@ RAM kepakai ±13.5–13.7 GB dari 16 GB (load 85–87%), no parah swap.
 Single 1804 pts sehat (referensi umum 1.700–1.900) — single-core boost normal.
 Multi 7641 pts normal untuk thin & light (referensi 7.500–8.500 tergantung TDP).
 
+![Geekbench 7 — single vs multi](screenshots/geekbench7-chart.png)
 ![Geekbench 7 hasil](screenshots/geekbench7-result.png)
 
 ---
@@ -125,6 +130,8 @@ Multi 7641 pts normal untuk thin & light (referensi 7.500–8.500 tergantung TDP
 |---|---|
 | Single-Thread | **548 pts** |
 | Multi-Thread (12T) | **4265 pts** |
+
+![CPU-Z — single vs multi](screenshots/cpu-z-chart.png)
 
 Validasi publik: https://valid.x86.fr/fgm9g8 — dump hardware: CPU 3966 MHz, RAM 2×8
 TEAMGROUP DDR4-3194, BIOS M1403QA.312, SSD Intel SSDPEKNU512GZ.
