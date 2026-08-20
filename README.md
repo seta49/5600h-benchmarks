@@ -8,10 +8,10 @@ script yang dipake, biar bisa dibandingin atau dicek ulang kapan aja.
 
 | Komponen | Detail |
 |---|---|
-| Model | ASUS VivoBook M1403QA (tipis & ringan, TDP terbatas) |
+| Model | ASUS VivoBook M1403QA |
 | CPU | AMD Ryzen 5 5600H (6C/12T, Zen 3, AVX2, boost ~4.2 GHz) |
-| RAM | 16 GB (2×8 TEAMGROUP DDR4-3200, dual channel, dipake bareng iGPU) |
-| GPU | AMD Radeon Vega 7 (iGPU, ga ada dGPU) |
+| RAM | 16 GB DDR4-3200, dual channel |
+| GPU | AMD Radeon Vega 7 (no dGPU) |
 | OS | Windows 11 Home Single Language (build 26200) |
 | Storage | Intel SSDPEKNU512GZ 512 GB NVMe |
 
