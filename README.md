@@ -21,6 +21,7 @@ script yang dipakai.
 |---|---|---|---|
 | Cinebench R23 (rekor) | **9191 pts** multi / 1327 pts single | ✅ | Profil Performance + kipas angin ruangan |
 | Cinebench R23 (Best Perf) | 9156 / 1327 | ✅ | Tabel profil lengkap di bawah |
+| FurMark 2 (Vulkan, 1080p) | **785 / 784 / 764** pts (P/S/W) | ✅ | Perf≈Standar, Whisper -2.7% (cuma -6 W) |
 | LINPACK (LinpackXtreme, 8GB, 5×) | **164.8 GFLOPS** avg / **171.8 GFLOPS** max | ✅ Passed | N=32000, residual 5/5 |
 | LINPACK (numpy/LAPACK) | **124.3 GFLOPS** | ✅ Passed | N=8000 |
 | Geekbench 7 | **1804 pts** single / **7641 pts** multi | ✅ Valid | boot normal |
@@ -48,6 +49,32 @@ Semua run 0% throttle — beda skor murni dari power budget profil (25/42/54 W).
 ![Cinebench R23 Whisper](screenshots/cinebench-r23-whisper-result.png)
 ![Cinebench R23 Performance + kipas](screenshots/cinebench-r23-perf-kipas-result.png)
 ![Cinebench R23 baseline](screenshots/cinebench-r23-result.webp)
+
+---
+
+## FurMark 2 (Vulkan, 1080p) — Vega iGPU
+
+Tes profil MyASUS di beban GPU-bound (iGPU, tanpa dGPU). Setting konstan:
+Windows Best Performance + boost aggressive; cuma profil MyASUS yang berubah.
+FurMark 2.10.2, preset P1080 (1920×1080, MSAA off), 60 detik, Vulkan.
+
+| Profil MyASUS | Skor | FPS | GPU clock | GPU power | Package | CPU freq limit | Temp max |
+|---|---|---|---|---|---|---|---|
+| Performance | **785** | 13.1 | 1800 MHz (100% waktu) | 24.5 W | 30.6 W | 4239 MHz | 64 °C |
+| Standar | **784** | 13.1 | 1800 MHz (100% waktu) | 24.5 W | 30.5 W | 4210 MHz | 64 °C |
+| Whisper | **764** | 12.6 | 1566 MHz (2.9% waktu) | 17.4 W | 24.2 W | **1531 MHz** | 65 °C |
+
+FurMark P1080 hampir murni GPU-bound: iGPU cuma butuh ~25 W, jadi Performance
+dan Standar hasilnya identik (785 vs 784 = noise). Whisper memotong budget ke
+25 W — GPU tetap diprioritasin, tapi CPU ke-tongkrong ke ~1.5 GHz dan GFX
+clock merosot; biaya performanya cuma -2.7%. Kontras dengan R23 (CPU-only)
+yang turun 23% di Whisper. Nol throttle di semua mode. Detail & log HWiNFO:
+`benchmarks/furmark2.md`, chart perbandingan di bawah.
+
+![FurMark 2 perbandingan profil](screenshots/furmark2-mode-comparison.png)
+![FurMark 2 Performance](screenshots/furmark2-performance-result.jpeg)
+![FurMark 2 Standar](screenshots/furmark2-standar-result.jpeg)
+![FurMark 2 Whisper](screenshots/furmark2-whisper-result.jpeg)
 
 ---
 
